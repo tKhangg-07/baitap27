@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 23a Nâng cấp - Trò chơi phản xạ 3 Levels</title>
+    <link rel="stylesheet" href="bt26.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <h1>Kiểm tra tốc độ phản xạ click chuột (3 Levels)</h1>
+
+        <div class="toolbar">
+            <div class="toolbar-group">
+                <button type="button" id="bg-btn" class="btn-secondary">Đổi màu nền ngẫu nhiên</button>
+                <button type="button" id="player-btn" class="btn-secondary">Người chơi</button>
+            </div>
+
+            <div class="toolbar-group">
+                <label for="duration-select">Thời gian:</label>
+                <select id="duration-select">
+                    <option value="15">15 giây (5s/Level)</option>
+                    <option value="30" selected>30 giây (10s/Level)</option>
+                    <option value="45">45 giây (15s/Level)</option>
+                    <option value="60">60 giây (20s/Level)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="player-info" class="player-info hidden">
+            <div class="student-badge">
+                Sinh viên thực hiện: <strong>Nguyễn Vũ Tấn Khang</strong> — MSSV: <strong>241A010156</strong>
+            </div>
+            <div class="player-input-row">
+                <label for="player-name-input">Tên lưu bảng xếp hạng:</label>
+                <input
+                    type="text"
+                    id="player-name-input"
+                    value="Nguyễn Vũ Tấn Khang (241A010156)"
+                    placeholder="Nhập tên người chơi..."
+                    maxlength="40"
+                >
+            </div>
+        </div>
+
+        <div class="hud">
+            <div class="stats">
+                <span>Level: <strong id="level-display">1 / 3</strong></span>
+                <span>Tổng điểm: <strong id="score">0</strong></span>
+                <span>Cần lên cấp: <strong id="level-progress">0 / 0</strong></span>
+                <span>Thời gian: <strong id="time">30</strong>s</span>
+            </div>
+            <button type="button" id="start-btn">Bắt đầu trò chơi</button>
+        </div>
+
+        <div id="arena" aria-label="Khu vực chơi">
+            <div id="level-toast" class="level-toast hidden"></div>
+            <div id="target" role="button" tabindex="0" aria-label="Mục tiêu"></div>
+        </div>
+
+        <div id="result" class="result-banner">
+            Chọn thời gian và nhấn "Bắt đầu trò chơi" để chinh phục 3 Levels!
+        </div>
+
+        <div class="leaderboard-card">
+            <div class="leaderboard-header">
+                <h2>Top 5 Người Chơi Tốt Nhất</h2>
+                <button type="button" id="clear-history-btn" class="btn-clear">Xóa BXH</button>
+            </div>
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Hạng</th>
+                        <th>Người chơi</th>
+                        <th>Điểm</th>
+                        <th>Level đạt</th>
+                        <th>Chế độ</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <tr>
+                        <td colspan="5" class="empty-row">Chưa có dữ liệu kỷ lục. Hãy chơi lượt đầu tiên!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="bt26.js"></script>
+</body>
+</html>

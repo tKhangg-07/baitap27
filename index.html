@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Studio — Hệ thống Dạy học &amp; Chấm điểm Lập trình Java</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Thanh điều hướng chính -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#intro" class="brand" data-route="intro">
+        <span class="brand-badge">JAVA</span>
+        <span>Java Studio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Menu chính">
+        <button type="button" class="nav-btn active" data-route="intro">Giới thiệu</button>
+        <div class="dropdown">
+          <button type="button" class="nav-btn dropdown-toggle" id="chapter-menu-btn">
+            Chương học phần ▾
+          </button>
+          <div class="dropdown-menu" id="chapter-dropdown"></div>
+        </div>
+        <button type="button" class="nav-btn" data-route="practice">Thực hành &amp; Chấm điểm</button>
+        <a href="trangchu.html" class="nav-link-pill">Trang chủ SV (trangchu.html)</a>
+      </nav>
+
+      <div class="role-switcher" aria-label="Phân quyền người dùng">
+        <span class="role-label">Vai trò:</span>
+        <button type="button" class="role-pill active" data-role="student">Sinh viên</button>
+        <button type="button" class="role-pill" data-role="teacher">Giáo viên</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TRANG CHÍNH: GIỚI THIỆU -->
+    <section id="view-intro" class="view active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="eyebrow">Học phần Lập trình Java</span>
+          <h1>Học Lý thuyết, Luyện 4 Mức Độ &amp; Chấm Điểm Trực Tiếp</h1>
+          <p class="hero-desc">
+            Nền tảng hỗ trợ giảng dạy và tự học Java tích hợp bài giảng từng chương, kho bài tập 4 mức từ dễ đến khó kèm lời giải mẫu, bộ công cụ phân quyền <strong>Giáo viên / Sinh viên</strong>, và hệ thống chấm điểm tự động theo bộ test lưu trên <code>localStorage</code>.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="hero-start-chapter">Khám phá Chương 1</button>
+            <button type="button" class="btn btn-secondary" id="hero-go-practice">Vào Kiểm tra / Thi</button>
+            <a href="trangchu.html" class="btn btn-ghost">Mở trangchu.html (BT 25–27)</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong id="stat-chapters">4</strong>
+            <span>Chương học phần</span>
+          </div>
+          <div class="stat-box">
+            <strong>4 Mức</strong>
+            <span>Từ Dễ đến Rất khó</span>
+          </div>
+          <div class="stat-box">
+            <strong>5 Test</strong>
+            <span>2 điểm / test đúng</span>
+          </div>
+          <div class="stat-box">
+            <strong id="stat-bank-count">0</strong>
+            <span>Bài tập trên hệ thống</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="feature-card">
+          <h3>1. Lý thuyết &amp; 4 Mức độ</h3>
+          <p>Mỗi chương có bài giảng trọng tâm, cú pháp chuẩn, ví dụ Java minh họa và bài tập chia 4 mức (Dễ, Trung bình, Khó, Rất khó) kèm lời giải chi tiết.</p>
+        </article>
+        <article class="feature-card">
+          <h3>2. Phân quyền Giáo viên &amp; Sinh viên</h3>
+          <p>Giáo viên tạo bài tập, nhập bộ test đầu vào/đầu ra, giao đề kiểm tra/thi. Sinh viên chọn bài theo phân quyền, làm bài và nhận điểm ngay.</p>
+        </article>
+        <article class="feature-card">
+          <h3>3. Chấm điểm trực tiếp</h3>
+          <p>Mỗi bộ test chuẩn gồm 5 trường hợp kiểm thử, mỗi test đúng được tính <strong>2 điểm</strong> (tối đa 10 điểm/bài), lưu dữ liệu vào <code>localStorage</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MỤC CHƯƠNG HỌC PHẦN: LÝ THUYẾT + BÀI TẬP 4 MỨC KÈM LỜI GIẢI -->
+    <section id="view-chapter" class="view">
+      <div class="chapter-header-card">
+        <div>
+          <span class="eyebrow" id="chapter-code-badge">CHƯƠNG 01</span>
+          <h1 id="chapter-title">Tên chương</h1>
+          <p id="chapter-summary" class="muted"></p>
+        </div>
+        <div class="chapter-tabs">
+          <button type="button" class="tab-btn active" id="tab-theory">Phần Lý thuyết</button>
+          <button type="button" class="tab-btn" id="tab-exercises">Bài tập 4 Mức &amp; Lời giải</button>
+        </div>
+      </div>
+
+      <div id="chapter-theory-panel" class="panel"></div>
+      <div id="chapter-exercises-panel" class="panel hidden"></div>
+    </section>
+
+    <!-- PHẦN BÀI TẬP THỰC HÀNH: PHÂN QUYỀN, TẠO BÀI TẬP, KIỂM TRA, THI & CHẤM ĐIỂM -->
+    <section id="view-practice" class="view">
+      <div class="practice-banner">
+        <div>
+          <span class="eyebrow" id="active-role-badge">CHẾ ĐỘ HIỆN TẠI: SINH VIÊN</span>
+          <h1>Thực hành, Kiểm tra, Thi &amp; Chấm điểm Trực tiếp</h1>
+          <p class="muted">
+            Quy ước chấm điểm: mỗi bài tập chuẩn có <strong>5 bộ test</strong>, mỗi bộ test đạt được <strong>2 điểm</strong>.
+          </p>
+        </div>
+        <div class="subnav-tabs" id="practice-subnav">
+          <button type="button" class="subnav-btn active" data-subview="exam-portal">Kiểm tra &amp; Thi</button>
+          <button type="button" class="subnav-btn" data-subview="create-task">Tạo bài tập &amp; Bộ test</button>
+          <button type="button" class="subnav-btn" data-subview="teacher-grade">Quản lý đề &amp; Chấm điểm</button>
+        </div>
+      </div>
+
+      <!-- CỬA SỔ KIỂM TRA / THI & THỰC HÀNH NỘP BÀI -->
+      <div id="subview-exam-portal" class="subview active">
+        <div class="card">
+          <h2>Thông tin Sinh viên &amp; Chọn Phần tham gia</h2>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="student-fullname">Họ và tên Sinh viên <span class="req">*</span></label>
+              <input type="text" id="student-fullname" placeholder="Ví dụ: Nguyễn Vũ Tấn Khang" />
+            </div>
+            <div class="form-group">
+              <label for="student-id-input">Mã số Sinh viên (MSSV) <span class="req">*</span></label>
+              <input type="text" id="student-id-input" placeholder="Ví dụ: 241A010156" />
+            </div>
+            <div class="form-group">
+              <label for="session-mode-select">Chọn Phần</label>
+              <select id="session-mode-select">
+                <option value="kiem-tra">Phần Kiểm tra (Chọn 1 bài tập)</option>
+                <option value="thi">Phần Thi (Chọn 2 đến 3 bài tập)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="difficulty-filter">Lọc mức độ bài tập (Dễ / Trung bình / Khó)</label>
+            <select id="difficulty-filter" class="select-sm">
+              <option value="ALL">Tất cả mức độ</option>
+              <option value="Dễ">Dễ</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Khó">Khó</option>
+            </select>
+          </div>
+
+          <div id="assignment-picker" class="assignment-picker"></div>
+        </div>
+
+        <div id="workspace-container" class="card hidden">
+          <div class="workspace-top">
+            <div>
+              <span class="eyebrow" id="workspace-mode-label">CỬA SỔ KIỂM TRA</span>
+              <h2 id="workspace-student-summary"></h2>
+            </div>
+            <button type="button" class="btn btn-primary" id="submit-exam-btn">Nộp bài &amp; Chấm điểm</button>
+          </div>
+
+          <div id="workspace-questions"></div>
+          <div id="grading-report" class="grading-report hidden"></div>
+        </div>
+      </div>
+
+      <!-- CỬA SỔ TẠO BÀI TẬP (ĐỀ BÀI + BỘ TEST + PHÂN LOẠI DỄ / TRUNG BÌNH / KHÓ) -->
+      <div id="subview-create-task" class="subview">
+        <div class="card">
+          <div class="card-head-row">
+            <h2>Tạo Bài tập Mới &amp; Bộ Test (Lưu LocalStorage)</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-default-bank-btn">Khôi phục bộ mẫu gốc</button>
+          </div>
+
+          <form id="create-exercise-form" class="stack-form">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="new-ex-title">Tên bài tập <span class="req">*</span></label>
+                <input type="text" id="new-ex-title" required placeholder="Ví dụ: Tính giai thừa n" />
+              </div>
+              <div class="form-group">
+                <label for="new-ex-level">Mức độ</label>
+                <select id="new-ex-level">
+                  <option value="Dễ">Dễ</option>
+                  <option value="Trung bình">Trung bình</option>
+                  <option value="Khó">Khó</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="new-ex-part">Áp dụng cho Phần</label>
+                <select id="new-ex-part">
+                  <option value="BOTH">Cả Kiểm tra &amp; Thi</option>
+                  <option value="KIEM_TRA">Chỉ Phần Kiểm tra</option>
+                  <option value="THI">Chỉ Phần Thi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="new-ex-prompt">Đề bài chi tiết <span class="req">*</span></label>
+              <textarea id="new-ex-prompt" rows="3" required placeholder="Mô tả đầu vào, đầu ra và yêu cầu xử lý trong Java..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="new-ex-starter">Mã khung gợi ý cho Sinh viên (tùy chọn)</label>
+              <textarea id="new-ex-starter" rows="4" class="code-input">public class Solution {
+    public static String solve(String input) {
+        // Viết lời giải của bạn tại đây
+        return "";
+    }
+}</textarea>
+            </div>
+
+            <div class="testcases-box">
+              <div class="testcases-header">
+                <h3>Bộ Test kiểm tra (Mỗi test đúng = 2 điểm, chuẩn 5 bộ test)</h3>
+                <button type="button" class="btn btn-secondary btn-sm" id="add-testcase-btn">+ Thêm test case</button>
+              </div>
+              <div id="testcase-rows" class="testcase-rows"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Lưu bài tập vào LocalStorage</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- CỬA SỔ QUẢN LÝ ĐỀ THI & CHẤM ĐIỂM TRỰC TIẾP (GIÁO VIÊN) -->
+      <div id="subview-teacher-grade" class="subview">
+        <div class="card">
+          <h2>Giáo viên Chọn Đề Kiểm tra / Đề Thi Giao cho Sinh viên</h2>
+          <p class="muted">
+            Chọn danh sách bài tập từ kho để giao thành đề Kiểm tra hoặc đề Thi cho sinh viên.
+          </p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="teacher-assign-type">Loại đề giao</label>
+              <select id="teacher-assign-type">
+                <option value="KIEM_TRA">Đề Kiểm tra</option>
+                <option value="THI">Đề Thi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Trạng thái lưu trữ</label>
+              <div class="inline-info">Dữ liệu đồng bộ tự động qua <code>localStorage</code></div>
+            </div>
+          </div>
+
+          <div id="teacher-bank-list" class="bank-list"></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="save-assigned-exam-btn">Lưu đề giao cho Sinh viên</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Chấm điểm Trực tiếp Bài làm của Sinh viên</h2>
+          <div id="submissions-table-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Java Studio — Hỗ trợ Dạy học Lập trình Java</span>
+      <a href="trangchu.html">Trang chủ Sinh viên (Nguyễn Vũ Tấn Khang - 241A010156)</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 25 — Nguyễn Vũ Tấn Khang (241A010156)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="trangchu.html" class="brand">
+        <span class="brand-badge">BT25</span>
+        <span>Bài tập 25</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng">
+        <a href="trangchu.html" class="nav-link-pill">Trang chủ SV</a>
+        <a href="index.html" class="nav-link-pill">Hệ thống Java</a>
+        <a href="baitap25.html" class="nav-link-pill active">Bài tập 25</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <span class="eyebrow">Nguyễn Vũ Tấn Khang — MSSV: 241A010156</span>
+      <h1>Kết quả &amp; Hình ảnh minh họa Bài tập 25</h1>
+      <p class="muted">
+        Trang hiển thị kết quả Bài tập 25 
+      </p>
+
+      <!-- Khung hiển thị hình ảnh -->
+      <div class="avatar-frame" style="margin: 20px 0;">
+        <img
+          id="bt25-image"
+          src="chuon3.png"
+          alt="Hình ảnh minh họa kết quả Bài tập 25"
+          style="max-width: 100%; width: 900px; border-radius: 12px; border: 2px solid var(--border); object-fit: cover;"
+        />
+
+        <img
+          id="bt25-image"
+          src="chuong4.png"
+          alt="Hình ảnh minh họa kết quả Bài tập 25"
+          style="max-width: 100%; width: 900px; border-radius: 12px; border: 2px solid var(--border); object-fit: cover;"
+        />
+        
+        <span class="mssv-tag" id="bt25-img-caption">Hình ảnh minh họa Bài tập 25</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Nguyễn Vũ Tấn Khang — MSSV: 241A010156</span>
+      <a href="trangchu.html">Quay lại trangchu.html</a>
+    </div>
+  </footer>
+
+  <script>
+    const imgEl = document.getElementById('bt25-image');
+    const captionEl = document.getElementById('bt25-img-caption');
+    const fileInput = document.getElementById('bt25-file-input');
+
+    const fallbackSvg = encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+        <rect width="420" height="240" rx="12" fill="#1e293b"/>
+        <rect x="24" y="24" width="372" height="192" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="210" y="108" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="20" font-weight="bold">BÀI TẬP 25</text>
+        <text x="210" y="138" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="14">Đặt file baitap25.png cùng thư mục hoặc chọn ảnh</text>
+      </svg>
+    `);
+
+    imgEl.addEventListener('error', () => {
+      imgEl.src = `data:image/svg+xml;charset=UTF-8,${fallbackSvg}`;
+      captionEl.textContent = 'Ảnh mặc định (chưa tìm thấy baitap25.png)';
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        imgEl.src = reader.result;
+        captionEl.textContent = `Ảnh: ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
